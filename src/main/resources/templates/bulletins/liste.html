@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Bulletins</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        tr.admis {
+            background-color: #d4edda;
+        }
+
+        tr.ajourne {
+            background-color: #f8d7da;
+        }
+
+        a {
+            text-decoration: none;
+            color: blue;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Liste des Bulletins</h1>
+
+<div th:replace="fragments/layout :: header"></div>
+
+<table>
+
+    <thead>
+
+    <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Groupe</th>
+        <th>Filière</th>
+        <th>Moyenne</th>
+        <th>Mention</th>
+        <th>Statut</th>
+        <th>Détail</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr
+            th:each="bulletin : ${bulletins}"
+            th:class="${bulletin.admis} ? 'admis' : 'ajourne'">
+
+        <td th:text="${bulletin.etudiant.nom}"></td>
+
+        <td th:text="${bulletin.etudiant.prenom}"></td>
+
+        <td th:text="${bulletin.etudiant.groupe}"></td>
+
+        <td th:text="${bulletin.etudiant.filiere.nom}"></td>
+
+        <td th:text="${bulletin.moyenneGenerale}"></td>
+
+        <td th:text="${bulletin.mention}"></td>
+
+        <td th:text="${bulletin.admis ? 'Admis' : 'Ajourné'}"></td>
+
+        <td>
+
+            <a th:href="@{/bulletins/{id}(id=${bulletin.etudiant.id})}">
+                Voir bulletin
+            </a>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+<div th:replace="fragments/layout :: footer"></div>
+
+</body>
+</html>
